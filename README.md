@@ -148,8 +148,8 @@ cd frontend && npm ci && npm test && npm run lint
 | `tests/unit` | Domain rules, templates, hallucination regexes, next steps, JSON logs, the OpenRouter adapters against a mocked HTTP transport. No LLM. |
 | `tests/engine` | The turn loop with a scripted fake LLM: tool handling, templates, retries, failures, escalations. Speech by sentence and the fixed-message speech cache, with fake STT and TTS; the claim summary. |
 | `tests/service` | Postgres repository (versioning, concurrent reference numbers), WebSocket protocol, API, Celery tasks, server startup and shutdown. |
-| `tests/e2e` | Recorded Spanish utterances (`tests/e2e/fixtures/audio`) through nginx, STT, LLM and TTS. The final claim is checked. |
-| `evals/` | Seven scenarios where an LLM plays the declarant (happy path, another driver with injuries, a place corrected during the read-back, expired policy, loss before the policy started, insisting on a wrong plate, refusing to give a name). `evals/latency/` measures the time to first audio of single turns, from recorded utterances. |
+| `tests/e2e` | Recorded Spanish utterances (`tests/e2e/fixtures/audio`) through nginx, STT, LLM and TTS. The final claim is checked. The recordings are my own voice, so they are not in the repository: record 16 kHz mono WAVs with the names the tests use. |
+| `evals/` | Seven scenarios where an LLM plays the declarant (happy path, another driver with injuries, a place corrected during the read-back, expired policy, loss before the policy started, insisting on a wrong plate, refusing to give a name). `evals/latency/` measures the time to first audio of single turns, from recorded utterances (also not in the repository: the file names are in `evals/latency/cases.py`). |
 | `frontend` | WAV encoding and Ogg Opus muxing, PCM speech decoding and playback, the WebSocket protocol, access tokens, conversation state, claim stages and value formatting (vitest). |
 
 GitHub Actions runs, for the backend (with a Postgres service), the suppression check, ruff, mypy, the import contracts and the non-e2e tests; for the frontend, lint, tests and the build.

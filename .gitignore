@@ -10,8 +10,11 @@ dist/
 # Local notes
 notes/
 
-# Raw recordings (trimmed copies live in tests/e2e/fixtures/audio) and early model tests
+# Voice recordings are personal and stay local: raw takes, the e2e fixtures and the latency clips.
+# Early model tests.
 tests-audios/
+tests/e2e/fixtures/audio/
+evals/latency/audio/
 spike/
 evals/report.json
 
@@ -19,7 +22,7 @@ evals/report.json
 .design-prototypes/
 .env.eval
 
-# Local agent worktrees and settings; raw eval recordings (16 kHz copies live in evals/latency/audio)
+# Local agent worktrees and settings; raw eval recordings
 .claude/
 hillclimb-audios/
 

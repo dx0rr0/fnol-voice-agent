@@ -13,9 +13,13 @@ from pathlib import Path
 import pytest
 from websockets.asyncio.client import connect
 
-pytestmark = pytest.mark.e2e
-
 AUDIO = Path(__file__).parent / "fixtures" / "audio"
+
+# The recordings are personal and not in the repository: record your own (see the README).
+pytestmark = [
+    pytest.mark.e2e,
+    pytest.mark.skipif(not AUDIO.is_dir(), reason="no recordings in tests/e2e/fixtures/audio"),
+]
 WS_URL = os.environ.get("E2E_WS_URL", "ws://localhost:8080/ws/conversations/")
 ORIGIN = os.environ.get("E2E_ORIGIN", "http://localhost:8080")
 # Seconds for one turn: STT + LLM (with retries) + TTS.
